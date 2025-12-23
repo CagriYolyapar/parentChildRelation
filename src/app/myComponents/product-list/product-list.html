@@ -1,0 +1,19 @@
+<h3>Ürün listesi (Burası bizim child component'imiz)</h3>
+
+<p><b>Toplam ürün :</b> {{ products.length }}</p>
+
+@if(products.length === 0){
+<p>Gösterilecek ürün yok</p>
+} @else {
+<ul>
+  @for(p of products;track p.id){
+  <li>
+    @if(p.price > 1000){
+    <b>{{ p.name }}</b>
+    }@else {
+    {{ p.name }}} - {{ p.price | currency : 'USD' : 'symbol' : '1.2-2' }}
+  </li>
+  }
+</ul>
+
+}
